@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import * as c from '../controllers/articleController.js';
+import { protect, allow } from '../middleware/auth.js';
+const router = Router();
+router.get('/public', c.listPublic);
+router.get('/public/:slug', c.getPublic);
+router.get('/', protect, c.listAdmin);
+router.post('/', protect, allow('super_admin','administrator','editor','author'), c.create);
+router.put('/:id', protect, allow('super_admin','administrator','editor','author'), c.update);
+router.delete('/:id', protect, allow('super_admin','administrator','editor'), c.remove);
+export default router;
